@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Blog Post | Web Design Trends</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Variables */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --text-light: #7f8c8d;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .article-content {
+            flex: 2;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+        }
+
+        .article-meta {
+            display: flex;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .article-meta span {
+            margin-right: 20px;
+        }
+
+        .article-meta i {
+            margin-right: 5px;
+        }
+
+        .featured-image {
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .article-content h2 {
+            margin: 30px 0 15px;
+            color: var(--secondary-color);
+        }
+
+        .article-content p {
+            margin-bottom: 20px;
+        }
+
+        .article-content blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 20px;
+            margin: 30px 0;
+            font-style: italic;
+            color: var(--text-light);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .tag {
+            background-color: var(--light-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+        }
+
+        .sidebar-widget {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-widget h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+            color: var(--secondary-color);
+        }
+
+        .about-widget p {
+            margin-bottom: 15px;
+        }
+
+        .categories-list {
+            list-style: none;
+        }
+
+        .categories-list li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light-color);
+        }
+
+        .categories-list li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .categories-list a {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .categories-list span {
+            background-color: var(--light-color);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+        }
+
+        .recent-posts {
+            list-style: none;
+        }
+
+        .recent-post {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-color);
+        }
+
+        .recent-post:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .recent-post img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-right: 15px;
+        }
+
+        .recent-post-content h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .recent-post-content span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+        }
+
+        /* Comments Section */
+        .comments-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .comments-section h2 {
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+        }
+
+        .comment {
+            display: flex;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--light-color);
+        }
+
+        .comment:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .comment-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 20px;
+            background-color: var(--light-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .comment-content h4 {
+            margin-bottom: 5px;
+        }
+
+        .comment-meta {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .comment-form {
+            margin-top: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-column p {
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: white;
+            opacity: 0.8;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-column {
+                flex: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .article-content {
+                padding: 25px;
+            }
+
+            .comments-section {
+                padding: 25px;
+            }
+
+            .comment {
+                flex-direction: column;
+            }
+
+            .comment-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header>
+    <div class="container header-container">
+        <a href="#" class="logo">Blog<span>Post</span></a>
+        <button class="mobile-menu-btn">☰</button>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-content">
+        <h1>The Future of Web Design: Trends to Watch in 2023</h1>
+        <p>Exploring the latest innovations and design approaches that are shaping the digital landscape</p>
+    </div>
+</section>
+
+<!-- Main Content -->
+<div class="container main-content">
+    <!-- Article Content -->
+    <article class="article-content">
+        <div class="article-meta">
+            <span><i>📅</i> June 15, 2023</span>
+            <span><i>👤</i> John Doe</span>
+            <span><i>⏱️</i> 5 min read</span>
+        </div>
+
+        <div class="featured-image">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Web Design">
+        </div>
+
+        <p>Web design is constantly evolving, with new trends and technologies emerging each year. As we move further into 2023, several key developments are shaping how we create and experience digital interfaces. In this article, we'll explore the most impactful web design trends that are defining the current landscape.</p>
+
+        <h2>1. Dark Mode Design</h2>
+        <p>Dark mode has transitioned from a niche preference to a mainstream design standard. Beyond its aesthetic appeal, dark interfaces reduce eye strain and conserve battery life on OLED screens. Leading platforms like Twitter, YouTube, and macOS have embraced dark mode, making it an expected feature rather than an optional extra.</p>
+
+        <p>When implementing dark mode, it's crucial to consider contrast ratios, text legibility, and color choices that work well in low-light environments. The best implementations offer a seamless toggle between light and dark themes, remembering user preferences across sessions.</p>
+
+        <h2>2. Immersive 3D Elements</h2>
+        <p>Advancements in web technologies like WebGL and improved browser performance have made 3D elements more accessible than ever. From product visualizations to interactive backgrounds, three-dimensional elements create engaging experiences that capture user attention.</p>
+
+        <blockquote>
+            "The integration of 3D elements in web design represents a shift from flat, two-dimensional interfaces to more dynamic, spatial experiences that better mimic our physical world."
+        </blockquote>
+
+        <p>However, it's important to use 3D elements purposefully. They should enhance the user experience rather than distract from the core content. Performance considerations are also critical, as heavy 3D assets can impact loading times and accessibility.</p>
+
+        <h2>3. AI-Powered Personalization</h2>
+        <p>Artificial intelligence is revolutionizing how websites adapt to individual users. Through machine learning algorithms, sites can now deliver personalized content, product recommendations, and even customized interfaces based on user behavior and preferences.</p>
+
+        <p>This trend goes beyond simple "recommended for you" sections. We're seeing entire layouts that reconfigure themselves based on user interactions, creating unique experiences for each visitor while maintaining brand consistency.</p>
+
+        <h2>4. Neumorphism and Glass Morphism</h2>
+        <p>After years of flat design dominance, we're seeing a return to tactile interfaces with depth and texture. Neumorphism creates soft, extruded shapes that appear to emerge from the background, while glass morphism uses transparency and blur effects to create frosted glass-like elements.</p>
+
+        <p>Both styles leverage subtle shadows, highlights, and transparency to create interfaces that feel more physical and interactive. When implemented thoughtfully, these approaches can enhance usability by making interactive elements more distinguishable.</p>
+
+        <h2>Conclusion</h2>
+        <p>The web design landscape in 2023 is characterized by a balance between aesthetic innovation and functional improvement. The most successful implementations will be those that prioritize user experience while leveraging new technologies to create more engaging, accessible, and performant websites.</p>
+
+        <div class="tags">
+            <span class="tag">Web Design</span>
+            <span class="tag">UI/UX</span>
+            <span class="tag">Trends</span>
+            <span class="tag">2023</span>
+            <span class="tag">Digital Innovation</span>
+        </div>
+    </article>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-widget about-widget">
+            <h3>About the Author</h3>
+            <p>John Doe is a senior UX designer with over 10 years of experience in digital product design. He specializes in creating intuitive interfaces that balance aesthetic appeal with functional excellence.</p>
+            <a href="#" class="btn">View Profile</a>
+        </div>
+
+        <div class="sidebar-widget categories-widget">
+            <h3>Categories</h3>
+            <ul class="categories-list">
+                <li><a href="#">Web Design <span>12</span></a></li>
+                <li><a href="#">Development <span>8</span></a></li>
+                <li><a href="#">UX Research <span>5</span></a></li>
+                <li><a href="#">Mobile Apps <span>7</span></a></li>
+                <li><a href="#">SEO <span>4</span></a></li>
+            </ul>
+        </div>
+
+        <div class="sidebar-widget recent-posts-widget">
+            <h3>Recent Posts</h3>
+            <ul class="recent-posts">
+                <li class="recent-post">
+                    <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Mobile Design">
+                    <div class="recent-post-content">
+                        <h4><a href="#">Mobile-First Design Strategies</a></h4>
+                        <span>June 10, 2023</span>
+                    </div>
+                </li>
+                <li class="recent-post">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Color Theory">
+                    <div class="recent-post-content">
+                        <h4><a href="#">Color Psychology in UI Design</a></h4>
+                        <span>May 28, 2023</span>
+                    </div>
+                </li>
+                <li class="recent-post">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Accessibility">
+                    <div class="recent-post-content">
+                        <h4><a href="#">Creating Accessible Web Interfaces</a></h4>
+                        <span>May 15, 2023</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="sidebar-widget newsletter-widget">
+            <h3>Newsletter</h3>
+            <p>Subscribe to our newsletter to receive updates on new articles and design resources.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </aside>
+</div>
+
+<!-- Comments Section -->
+<div class="container">
+    <section class="comments-section">
+        <h2>Comments (3)</h2>
+
+        <div class="comment">
+            <div class="comment-avatar">JS</div>
+            <div class="comment-content">
+                <h4>Jane Smith</h4>
+                <div class="comment-meta">June 16, 2023 at 2:30 PM</div>
+                <p>Great overview of the current trends! I've been implementing dark mode in my recent projects and the user feedback has been overwhelmingly positive. The section on AI personalization was particularly insightful.</p>
+            </div>
+        </div>
+
+        <div class="comment">
+            <div class="comment-avatar">MR</div>
+            <div class="comment-content">
+                <h4>Michael Roberts</h4>
+                <div class="comment-meta">June 17, 2023 at 9:15 AM</div>
+                <p>I appreciate how you balanced the discussion of aesthetic trends with practical considerations. Too many articles focus solely on the visual aspects without addressing performance implications.</p>
+            </div>
+        </div>
+
+        <div class="comment">
+            <div class="comment-avatar">ST</div>
+            <div class="comment-content">
+                <h4>Sarah Thompson</h4>
+                <div class="comment-meta">June 18, 2023 at 4:45 PM</div>
+                <p>As a developer, I found the section on 3D elements particularly useful. Do you have any recommendations for libraries or frameworks that make implementing these elements more accessible?</p>
+            </div>
+        </div>
+
+        <form class="comment-form">
+            <h3>Leave a Comment</h3>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="comment">Comment</label>
+                <textarea id="comment" required></textarea>
+            </div>
+            <button type="submit" class="btn">Post Comment</button>
+        </form>
+    </section>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>About BlogPost</h3>
+                <p>BlogPost is a platform for designers and developers to share insights, tutorials, and industry trends.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter">🐦</a>
+                    <a href="#" aria-label="Facebook">📘</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="LinkedIn">💼</a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Web Design</a></li>
+                    <li><a href="#">Development</a></li>
+                    <li><a href="#">UX Research</a></li>
+                    <li><a href="#">Mobile Apps</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Email: info@blogpost.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+                <p>Address: 123 Design Street, Creative City</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2023 BlogPost. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Simple JavaScript for mobile menu toggle
+    document.addEventListener('DOMContentLoaded', function() {
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            nav.style.display = nav.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Adjust navigation display on window resize
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                nav.style.display = '';
+            }
+        });
+
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Thank you for subscribing with: ${email}`);
+                this.reset();
+            });
+        }
+
+        // Comment form submission
+        const commentForm = document.querySelector('.comment-form');
+        if (commentForm) {
+            commentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your comment! It will be reviewed before publishing.');
+                this.reset();
+            });
+        }
+    });
+</script>
+</body>
+</html>

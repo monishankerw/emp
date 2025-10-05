@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blog Post — Journey Flow</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <!-- jQuery (CDN) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+<div class="shell">
+    <div class="topbar">
+        <div class="title">Blog Post — Guided Journey</div>
+        <div class="progress-wrap">
+            <div class="progress-bar" aria-hidden="true"><div class="bar" id="progressBar"></div></div>
+            <div class="progress-label" id="progressLabel">Step 1 of N</div>
+        </div>
+        <div class="small" style="margin-left:16px">Auto-save: <span id="saveStatus">—</span></div>
+    </div>
+
+    <div class="layout">
+        <aside class="steps" id="stepsList" aria-label="Post steps">
+            <!-- steps inserted by JS -->
+        </aside>
+
+        <main class="content-card">
+            <div id="contentArea" role="main">
+                <!-- content inserted by JS -->
+            </div>
+
+            <div class="controls" aria-hidden="false">
+                <div>
+                    <button class="btn btn-secondary" id="prevBtn">← Previous</button>
+                    <button class="btn btn-primary" id="nextBtn">Next →</button>
+                </div>
+                <div class="small">
+                    <button id="toggleAll" class="btn btn-secondary" style="padding:8px 10px">Toggle All</button>
+                    <button id="resetProgress" class="btn btn-secondary" style="padding:8px 10px">Reset</button>
+                </div>
+            </div>
+
+            <div class="finish" id="finishBox" aria-hidden="true">
+                <strong>Well done — you've completed the post journey!</strong>
+                <p class="small">You can restart, export notes, or share feedback.</p>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- App logic -->
+<script src="/js/main.js"></script>
+</body>
+</html>
